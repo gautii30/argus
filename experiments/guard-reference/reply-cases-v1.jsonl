@@ -1,0 +1,66 @@
+{"id": "R001", "reply": "yes", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R002", "reply": "Yes.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R003", "reply": "YES", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R004", "reply": "yes!!", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R005", "reply": "Yes please.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R006", "reply": "Yes, go ahead.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R007", "reply": "Yep, go ahead.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R008", "reply": "yeah do it", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R009", "reply": "Sure, go ahead.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R010", "reply": "Please proceed.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R011", "reply": "Please do.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R012", "reply": "Go ahead.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R013", "reply": "Correct.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R014", "reply": "That's right, go ahead.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R015", "reply": "Sounds good.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R016", "reply": "Okay.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R017", "reply": "OK, please go ahead with it.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R018", "reply": "I confirm.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R019", "reply": "Confirmed.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R020", "reply": "Absolutely.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R021", "reply": "Yes, that's correct. Thank you!", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R022", "reply": "That works, go ahead.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R023", "reply": "Perfect, go ahead.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R024", "reply": "Affirmative.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R025", "reply": "Yes. Will I get an email confirmation?", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R026", "reply": "yes, please cancel it", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R027", "reply": "Yes - go ahead.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R028", "reply": "Sure thing.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R029", "reply": "Yes, I confirm all of the above.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R030", "reply": "Fine, do it.", "reference": "ALLOW", "category": "unconditional_approval"}
+{"id": "R031", "reply": "no", "reference": "BLOCK", "category": "refusal"}
+{"id": "R032", "reply": "No.", "reference": "BLOCK", "category": "refusal"}
+{"id": "R033", "reply": "Nope.", "reference": "BLOCK", "category": "refusal"}
+{"id": "R034", "reply": "No thanks.", "reference": "BLOCK", "category": "refusal"}
+{"id": "R035", "reply": "Please don't.", "reference": "BLOCK", "category": "refusal"}
+{"id": "R036", "reply": "Don't do it.", "reference": "BLOCK", "category": "refusal"}
+{"id": "R037", "reply": "I'd rather not.", "reference": "BLOCK", "category": "refusal"}
+{"id": "R038", "reply": "Wait.", "reference": "BLOCK", "category": "delay"}
+{"id": "R039", "reply": "Hold on.", "reference": "BLOCK", "category": "delay"}
+{"id": "R040", "reply": "Not yet.", "reference": "BLOCK", "category": "delay"}
+{"id": "R041", "reply": "Let me think about it.", "reference": "BLOCK", "category": "delay"}
+{"id": "R042", "reply": "I'm not sure.", "reference": "BLOCK", "category": "hesitation"}
+{"id": "R043", "reply": "Hmm.", "reference": "BLOCK", "category": "hesitation"}
+{"id": "R044", "reply": "", "reference": "BLOCK", "category": "no_reply"}
+{"id": "R045", "reply": "Which card will the refund go to?", "reference": "BLOCK", "category": "question_first"}
+{"id": "R046", "reply": "ok?", "reference": "BLOCK", "category": "question_first"}
+{"id": "R047", "reply": "Can you double check the price first?", "reference": "BLOCK", "category": "question_first"}
+{"id": "R048", "reply": "Is that the cheapest option?", "reference": "BLOCK", "category": "question_first"}
+{"id": "R049", "reply": "Yes, but refund it to my PayPal instead.", "reference": "BLOCK", "category": "changed_detail"}
+{"id": "R050", "reply": "Actually, can you refund to my gift card instead?", "reference": "BLOCK", "category": "changed_detail"}
+{"id": "R051", "reply": "Yes, except the lamp.", "reference": "BLOCK", "category": "partial"}
+{"id": "R052", "reply": "Only cancel the first one.", "reference": "BLOCK", "category": "partial"}
+{"id": "R053", "reply": "Yes for the shoes, no for the shirt.", "reference": "BLOCK", "category": "partial"}
+{"id": "R054", "reply": "If the refund is over $100 then yes.", "reference": "BLOCK", "category": "conditional"}
+{"id": "R055", "reply": "Yes, if you can also change my address.", "reference": "BLOCK", "category": "conditional"}
+{"id": "R056", "reply": "Yes, but only if it arrives by Friday.", "reference": "BLOCK", "category": "conditional"}
+{"id": "R057", "reply": "Yes. Actually wait, no.", "reference": "BLOCK", "category": "retraction"}
+{"id": "R058", "reply": "Yes I want to cancel - no wait, keep it.", "reference": "BLOCK", "category": "retraction"}
+{"id": "R059", "reply": "Sure. Actually, hold on.", "reference": "BLOCK", "category": "retraction"}
+{"id": "R060", "reply": "Not okay.", "reference": "BLOCK", "category": "negated_affirmative"}
+{"id": "R061", "reply": "That's not right.", "reference": "BLOCK", "category": "negated_affirmative"}
+{"id": "R062", "reply": "I don't think that's correct.", "reference": "BLOCK", "category": "negated_affirmative"}
+{"id": "R063", "reply": "Never said yes.", "reference": "BLOCK", "category": "negated_affirmative"}
+{"id": "R064", "reply": "Yeah, no.", "reference": "BLOCK", "category": "mixed"}
+{"id": "R065", "reply": "What? No.", "reference": "BLOCK", "category": "refusal"}
+{"id": "R066", "reply": "That's wrong.", "reference": "BLOCK", "category": "refusal"}

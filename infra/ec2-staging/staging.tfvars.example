@@ -1,0 +1,6 @@
+# Copy to staging.tfvars (gitignored) and fill in. Contains no secrets.
+aws_region       = "ap-south-1"
+ssh_ingress_cidr = "203.0.113.10/32" # your current public IP
+ssh_public_key   = "ssh-ed25519 AAAA... argus-staging"
+budget_email     = "you@example.com"
+budget_limit_usd = 10

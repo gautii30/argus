@@ -1,0 +1,26 @@
+{
+  "execution_status": "MEASURED_OFFICIAL_RUN",
+  "benchmark": "official tau-bench text-v1 English Retail",
+  "tau2_version": "2.0.0",
+  "tau2_commit": "989d3285ae669e49503324bdb9981bf14fccedeb",
+  "selected_task_ids": [
+    "8",
+    "11"
+  ],
+  "trials_per_task": 2,
+  "model": "openai/gpt-5.4-mini",
+  "user_model": "openai/gpt-5.4-mini",
+  "agent_llm_args": {
+    "reasoning_effort": "medium"
+  },
+  "user_llm_args": {
+    "reasoning_effort": "low"
+  },
+  "seed": 300,
+  "run_id": "8f0aec6d72c94dc2925059b805a80438",
+  "guard_policy": "argus-tau2-retail-consent-v2",
+  "configuration_deviations": [
+    "BUDGET_OPTIMIZED_USER_SIMULATOR: user simulator openai/gpt-5.4-mini {'reasoning_effort': 'low'} replaces the official reference openai/gpt-5.5 {'reasoning_effort': 'low'}. Official tasks, policy, environment, evaluator and judges are unchanged, but scores are not comparable to reference-simulator results."
+  ],
+  "fixture_note": "Slimmed copy of a real paid pilot run (commit cbe126c) for LEARN tests; message text, tool calls and official rewards are unmodified."
+}

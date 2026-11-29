@@ -1,0 +1,199 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyEc2InRegion",
+      "Effect": "Allow",
+      "Action": "ec2:Describe*",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "ReadPublicAl2023ArmAmiParameter",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetParameter",
+        "ssm:GetParameters"
+      ],
+      "Resource": "arn:aws:ssm:ap-south-1::parameter/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64"
+    },
+    {
+      "Sid": "ReadOnlyAccountChecks",
+      "Effect": "Allow",
+      "Action": [
+        "freetier:GetAccountPlanState",
+        "freetier:GetFreeTierUsage",
+        "tag:GetResources"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CreateTaggedSecurityGroupOnly",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSecurityGroup",
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:security-group/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Stack": "argus-staging"
+        }
+      }
+    },
+    {
+      "Sid": "CreateSecurityGroupInAnyVpcOfRegion",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSecurityGroup",
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:vpc/*"
+    },
+    {
+      "Sid": "ManageOnlyArgusSecurityGroups",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress",
+        "ec2:RevokeSecurityGroupIngress",
+        "ec2:RevokeSecurityGroupEgress",
+        "ec2:ModifySecurityGroupRules",
+        "ec2:UpdateSecurityGroupRuleDescriptionsIngress",
+        "ec2:UpdateSecurityGroupRuleDescriptionsEgress",
+        "ec2:DeleteSecurityGroup"
+      ],
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:security-group/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Stack": "argus-staging"
+        }
+      }
+    },
+    {
+      "Sid": "SecurityGroupRuleObjects",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress",
+        "ec2:ModifySecurityGroupRules"
+      ],
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:security-group-rule/*"
+    },
+    {
+      "Sid": "ImportAndDeleteOperatorKeyPairOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:ImportKeyPair",
+        "ec2:DeleteKeyPair"
+      ],
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:key-pair/argus-staging-operator"
+    },
+    {
+      "Sid": "RunInstanceExactShape",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Stack": "argus-staging",
+          "ec2:InstanceType": "t4g.medium",
+          "ec2:MetadataHttpTokens": "required",
+          "ec2:InstanceProfile": "arn:aws:iam::719871327575:instance-profile/argus-staging-instance"
+        }
+      }
+    },
+    {
+      "Sid": "RunInstanceRootVolume",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:VolumeType": "gp3"
+        },
+        "Bool": {
+          "ec2:Encrypted": "true"
+        },
+        "NumericLessThanEquals": {
+          "ec2:VolumeSize": "20"
+        }
+      }
+    },
+    {
+      "Sid": "RunInstanceAmazonOwnedImage",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:ap-south-1::image/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:Owner": "amazon"
+        }
+      }
+    },
+    {
+      "Sid": "RunInstanceWithArgusSecurityGroup",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:security-group/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Stack": "argus-staging"
+        }
+      }
+    },
+    {
+      "Sid": "RunInstanceNetworkAndKey",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": [
+        "arn:aws:ec2:ap-south-1:719871327575:subnet/*",
+        "arn:aws:ec2:ap-south-1:719871327575:network-interface/*",
+        "arn:aws:ec2:ap-south-1:719871327575:key-pair/argus-staging-operator"
+      ]
+    },
+    {
+      "Sid": "TagOnlyAtCreation",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:*/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:CreateAction": [
+            "RunInstances",
+            "CreateSecurityGroup",
+            "ImportKeyPair",
+            "AuthorizeSecurityGroupIngress",
+            "AuthorizeSecurityGroupEgress"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "RetagOnlyArgusResources",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateTags",
+        "ec2:DeleteTags"
+      ],
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:*/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Stack": "argus-staging"
+        }
+      }
+    },
+    {
+      "Sid": "OperateAndTerminateOnlyArgusInstance",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:ModifyInstanceAttribute",
+        "ec2:TerminateInstances"
+      ],
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/Stack": "argus-staging"
+        }
+      }
+    }
+  ]
+}

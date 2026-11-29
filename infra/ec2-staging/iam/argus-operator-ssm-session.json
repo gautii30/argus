@@ -1,0 +1,35 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "StartSessionsOnlyOnArgusStagingInstances",
+      "Effect": "Allow",
+      "Action": "ssm:StartSession",
+      "Resource": "arn:aws:ec2:ap-south-1:719871327575:instance/*",
+      "Condition": {"StringEquals": {"ssm:resourceTag/Stack": "argus-staging"}}
+    },
+    {
+      "Sid": "OnlyPortForwardingAndSshTunnelDocuments",
+      "Effect": "Allow",
+      "Action": "ssm:StartSession",
+      "Resource": [
+        "arn:aws:ssm:ap-south-1:719871327575:document/ArgusStagingPortForward",
+        "arn:aws:ssm:ap-south-1::document/AWS-StartSSHSession"
+      ],
+      "Condition": {"BoolIfExists": {"ssm:SessionDocumentAccessCheck": "true"}}
+    },
+    {
+      "Sid": "ManageOwnSessionsOnly",
+      "Effect": "Allow",
+      "Action": ["ssm:TerminateSession", "ssm:ResumeSession"],
+      "Resource": "arn:aws:ssm:*:719871327575:session/${aws:username}-*"
+    },
+    {
+      "Sid": "ReadOnlySessionStatus",
+      "Effect": "Allow",
+      "Action": ["ssm:DescribeSessions", "ssm:GetConnectionStatus", "ssm:DescribeInstanceInformation"],
+      "Resource": "*",
+      "Condition": {"StringEquals": {"aws:RequestedRegion": "ap-south-1"}}
+    }
+  ]
+}

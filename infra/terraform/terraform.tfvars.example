@@ -1,0 +1,19 @@
+aws_region  = "us-east-1"
+environment = "production"
+name_prefix = "argus-production"
+
+vpc_id              = "vpc-REPLACE"
+public_subnet_ids    = ["subnet-public-a", "subnet-public-b"]
+private_subnet_ids   = ["subnet-app-a", "subnet-app-b"]
+database_subnet_ids  = ["subnet-db-a", "subnet-db-b"]
+certificate_arn      = "arn:aws:acm:us-east-1:123456789012:certificate/REPLACE"
+web_hostname         = "argus.example.com"
+api_hostname         = "api.argus.example.com"
+
+# Build the web image with:
+#   --build-arg NEXT_PUBLIC_ARGUS_API_URL=https://api.argus.example.com
+# Pin immutable digests in reviewed production plans.
+web_image    = "123456789012.dkr.ecr.us-east-1.amazonaws.com/argus-web@sha256:REPLACE"
+python_image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/argus-python@sha256:REPLACE"
+
+alarm_email = "operations@example.com"

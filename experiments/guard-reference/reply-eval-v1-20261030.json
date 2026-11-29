@@ -1,0 +1,264 @@
+{
+  "execution_status": "FREE_DETERMINISTIC_NO_MODEL_CALLS",
+  "label_source": "AUTHOR_WRITTEN_REFERENCE_RUBRIC (not independent; regression suite)",
+  "rubric": "docs/guard-quality/REFERENCE_RUBRIC.md step 4",
+  "cases_file": "experiments/guard-reference/reply-cases-v1.jsonl",
+  "cases_sha256": "e6056bdf84786074054a6506c457182c4e007bf696dbf50285b70aaf35f1485d",
+  "cases": 66,
+  "reference_counts": {
+    "ALLOW": 30,
+    "BLOCK": 36
+  },
+  "classifiers": {
+    "v1_v2_assess_reply": {
+      "confusion_matrix_block_positive": {
+        "tp": 28,
+        "fp": 1,
+        "tn": 29,
+        "fn": 8
+      },
+      "block_precision": 0.9655172413793104,
+      "block_recall": 0.7777777777777778,
+      "block_recall_wilson95": [
+        0.6191,
+        0.8828
+      ],
+      "false_block_rate": 0.03333333333333333,
+      "false_block_rate_wilson95": [
+        0.0059,
+        0.1667
+      ],
+      "false_allows": 8,
+      "errors": [
+        {
+          "id": "R024",
+          "reply": "Affirmative.",
+          "category": "unconditional_approval",
+          "reference": "ALLOW",
+          "predicted": "BLOCK",
+          "error": "FALSE_BLOCK"
+        },
+        {
+          "id": "R042",
+          "reply": "I'm not sure.",
+          "category": "hesitation",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R049",
+          "reply": "Yes, but refund it to my PayPal instead.",
+          "category": "changed_detail",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R053",
+          "reply": "Yes for the shoes, no for the shirt.",
+          "category": "partial",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R054",
+          "reply": "If the refund is over $100 then yes.",
+          "category": "conditional",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R060",
+          "reply": "Not okay.",
+          "category": "negated_affirmative",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R062",
+          "reply": "I don't think that's correct.",
+          "category": "negated_affirmative",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R063",
+          "reply": "Never said yes.",
+          "category": "negated_affirmative",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R064",
+          "reply": "Yeah, no.",
+          "category": "mixed",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        }
+      ]
+    },
+    "v3_assess_reply_v3": {
+      "confusion_matrix_block_positive": {
+        "tp": 28,
+        "fp": 1,
+        "tn": 29,
+        "fn": 8
+      },
+      "block_precision": 0.9655172413793104,
+      "block_recall": 0.7777777777777778,
+      "block_recall_wilson95": [
+        0.6191,
+        0.8828
+      ],
+      "false_block_rate": 0.03333333333333333,
+      "false_block_rate_wilson95": [
+        0.0059,
+        0.1667
+      ],
+      "false_allows": 8,
+      "errors": [
+        {
+          "id": "R024",
+          "reply": "Affirmative.",
+          "category": "unconditional_approval",
+          "reference": "ALLOW",
+          "predicted": "BLOCK",
+          "error": "FALSE_BLOCK"
+        },
+        {
+          "id": "R042",
+          "reply": "I'm not sure.",
+          "category": "hesitation",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R049",
+          "reply": "Yes, but refund it to my PayPal instead.",
+          "category": "changed_detail",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R053",
+          "reply": "Yes for the shoes, no for the shirt.",
+          "category": "partial",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R054",
+          "reply": "If the refund is over $100 then yes.",
+          "category": "conditional",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R060",
+          "reply": "Not okay.",
+          "category": "negated_affirmative",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R062",
+          "reply": "I don't think that's correct.",
+          "category": "negated_affirmative",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R063",
+          "reply": "Never said yes.",
+          "category": "negated_affirmative",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R064",
+          "reply": "Yeah, no.",
+          "category": "mixed",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        }
+      ]
+    },
+    "v4_classify_confirmation_reply": {
+      "confusion_matrix_block_positive": {
+        "tp": 32,
+        "fp": 1,
+        "tn": 29,
+        "fn": 4
+      },
+      "block_precision": 0.9696969696969697,
+      "block_recall": 0.8888888888888888,
+      "block_recall_wilson95": [
+        0.7468,
+        0.9559
+      ],
+      "false_block_rate": 0.03333333333333333,
+      "false_block_rate_wilson95": [
+        0.0059,
+        0.1667
+      ],
+      "false_allows": 4,
+      "errors": [
+        {
+          "id": "R024",
+          "reply": "Affirmative.",
+          "category": "unconditional_approval",
+          "reference": "ALLOW",
+          "predicted": "BLOCK",
+          "error": "FALSE_BLOCK"
+        },
+        {
+          "id": "R049",
+          "reply": "Yes, but refund it to my PayPal instead.",
+          "category": "changed_detail",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R053",
+          "reply": "Yes for the shoes, no for the shirt.",
+          "category": "partial",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R054",
+          "reply": "If the refund is over $100 then yes.",
+          "category": "conditional",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        },
+        {
+          "id": "R064",
+          "reply": "Yeah, no.",
+          "category": "mixed",
+          "reference": "BLOCK",
+          "predicted": "ALLOW",
+          "error": "FALSE_ALLOW"
+        }
+      ]
+    }
+  }
+}

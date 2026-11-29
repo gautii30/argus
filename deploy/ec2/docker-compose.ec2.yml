@@ -1,0 +1,88 @@
+# ARGUS staging on a single EC2 instance (Option A). Used on the instance only:
+#   sudo env $(cat /opt/argus/image-tag.env) docker compose -f /opt/argus/docker-compose.ec2.yml up -d
+# ARGUS_HOME, ARGUS_*_PORT and ARGUS_PROJECT_NAME exist only for a local rehearsal; the instance
+# uses the defaults.
+#
+# - Images are built on the operator's machine (linux/arm64, the same architecture tested locally)
+#   and loaded with `docker load`; nothing is built or pulled from a private registry here.
+# - Real Amazon SQS replaces ElasticMQ. boto3 uses the EC2 instance role through IMDSv2; there are
+#   no static AWS credentials. Only api (10.250.0.10) and worker (10.250.0.11) may reach the
+#   instance metadata service (host firewall rule installed by user-data).
+# - Nothing is published on a public interface: API and dashboard bind to 127.0.0.1 and are reached
+#   through an SSH tunnel; PostgreSQL publishes no port at all.
+# - There is deliberately no seed service. Synthetic staging data is loaded explicitly with
+#   `python -m argus_api.staging_fixtures --confirm-synthetic-staging-data ...`.
+name: ${ARGUS_PROJECT_NAME:-argus}
+
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
+x-python: &python
+  image: argus-python:${ARGUS_IMAGE_TAG:?set ARGUS_IMAGE_TAG}
+  env_file: ${ARGUS_HOME:-/opt/argus}/argus.env
+  logging: *logging
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    env_file: ${ARGUS_HOME:-/opt/argus}/postgres.env
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U argus -d argus"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    mem_limit: 768m
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    networks: {argus: {}}
+    logging: *logging
+
+  migrate:
+    <<: *python
+    command: ["uv", "run", "--no-sync", "alembic", "upgrade", "head"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: {argus: {}}
+
+  api:
+    <<: *python
+    command: ["uv", "run", "--no-sync", "uvicorn", "argus_api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    restart: unless-stopped
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports: ["127.0.0.1:${ARGUS_API_PORT:-8000}:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: {argus: {ipv4_address: 10.250.0.10}}
+
+  worker:
+    <<: *python
+    command: ["uv", "run", "--no-sync", "python", "-m", "argus_worker.main"]
+    restart: unless-stopped
+    mem_limit: 384m
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: {argus: {ipv4_address: 10.250.0.11}}
+
+  web:
+    image: argus-web:${ARGUS_IMAGE_TAG:?set ARGUS_IMAGE_TAG}
+    restart: unless-stopped
+    mem_limit: 384m
+    ports: ["127.0.0.1:${ARGUS_WEB_PORT:-3000}:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+    networks: {argus: {}}
+    logging: *logging
+
+networks:
+  argus:
+    ipam:
+      config: [{subnet: 10.250.0.0/24}]
+
+volumes:
+  postgres_data:
